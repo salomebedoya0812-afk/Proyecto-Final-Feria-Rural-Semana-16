@@ -10,6 +10,10 @@ export function actualizarMetricas({ visitantes, mejoras, pruebas }) {
 
 export function renderGraficoIntereses(visitantes) {
   const canvas = document.getElementById('graficoIntereses');
+  if (!visitantes.length) {
+    if (grafico) grafico.destroy();
+    return;
+  }
   const conteo = visitantes.reduce((acc, visitante) => {
     acc[visitante.interes] = (acc[visitante.interes] || 0) + 1;
     return acc;

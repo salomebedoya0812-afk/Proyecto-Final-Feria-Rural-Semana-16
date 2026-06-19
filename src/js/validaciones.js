@@ -38,7 +38,10 @@ export function validarVisitante(form) {
     errores.push(['comentario', 'El comentario debe tener minimo 10 caracteres.']);
   }
 
-  errores.forEach(([id, mensaje]) => marcarError(document.getElementById(id), mensaje));
+  errores.forEach(([campoId, mensaje]) => {
+    const campo = document.getElementById(campoId);
+    if (campo) marcarError(campo, mensaje);
+  });
 
   return {
     valido: errores.length === 0,
@@ -70,8 +73,6 @@ export function validarMejora(form) {
   if (!data.descripcion || data.descripcion.trim().length < 20) {
     errores.push(['descripcionMejora', 'Explica la mejora con minimo 20 caracteres.']);
   }
-
-  errores.forEach(([id, mensaje]) => marcarError(document.getElementById(id), mensaje));
 
   return {
     valido: errores.length === 0,
